@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="13" prefWidth="1160" prefHeight="660"
+      style="-fx-padding: 20; -fx-background-color: #eff5fa; -fx-font-size: 13px; -fx-accent: #076974;">
+    <HBox alignment="CENTER_LEFT" spacing="24">
+        <Label text="Паромные билеты" style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #153655;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="stats" style="-fx-font-weight: bold;"/>
+    </HBox>
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15;">
+        <Label text="Новый билет" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10">
+            <TextField fx:id="owner" promptText="Имя владельца" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="email" promptText="Email" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="phone" promptText="+7XXXXXXXXXX" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="route" promptText="Маршрут" HBox.hgrow="ALWAYS"/>
+        </HBox>
+        <HBox spacing="10">
+            <ComboBox fx:id="kind" prefWidth="165"/>
+            <ComboBox fx:id="fare" prefWidth="120"/>
+            <TextField fx:id="price" promptText="Базовая цена, ₽" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="balance" promptText="Баланс, ₽" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="vehicle" prefWidth="140"/>
+            <TextField fx:id="quantity" prefWidth="100" promptText="Кол-во ТС"/>
+        </HBox>
+        <HBox spacing="18" alignment="CENTER_LEFT">
+            <CheckBox fx:id="meal" text="Питание (+300 ₽)"/>
+            <CheckBox fx:id="bag" text="Багаж (+150 ₽)"/>
+            <CheckBox fx:id="wifi" text="Wi-Fi (+100 ₽)"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Зарегистрировать" onAction="#register" style="-fx-background-color: #173956; -fx-text-fill: white; -fx-padding: 8 18;"/>
+        </HBox>
+    </VBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Зарегистрируйте первый билет"/></placeholder>
+    </TableView>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Для оплаты выберите билет в таблице"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Обновить" onAction="#refresh"/>
+        <Button text="Провести оплату" onAction="#pay" style="-fx-background-color: #076974; -fx-text-fill: white; -fx-padding: 9 20;"/>
+    </HBox>
+</VBox>
